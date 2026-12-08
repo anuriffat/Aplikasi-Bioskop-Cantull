@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnSimpan = new System.Windows.Forms.Button();
             this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.comboBox1 = new System.Windows.Forms.ComboBox();
@@ -38,7 +39,6 @@
             this.lblFilm = new System.Windows.Forms.Label();
             this.lblNama = new System.Windows.Forms.Label();
             this.lblDETAILPEMESANAN = new System.Windows.Forms.Label();
-            this.btnSimpan = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -59,6 +59,20 @@
             this.panel1.Size = new System.Drawing.Size(574, 331);
             this.panel1.TabIndex = 0;
             // 
+            // btnSimpan
+            // 
+            this.btnSimpan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
+            this.btnSimpan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSimpan.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSimpan.ForeColor = System.Drawing.Color.White;
+            this.btnSimpan.Location = new System.Drawing.Point(429, 253);
+            this.btnSimpan.Name = "btnSimpan";
+            this.btnSimpan.Size = new System.Drawing.Size(100, 35);
+            this.btnSimpan.TabIndex = 10;
+            this.btnSimpan.Text = "Simpan";
+            this.btnSimpan.UseVisualStyleBackColor = false;
+            this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click);
+            // 
             // comboBox3
             // 
             this.comboBox3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
@@ -74,7 +88,7 @@
             "19:00"});
             this.comboBox3.Location = new System.Drawing.Point(182, 193);
             this.comboBox3.Name = "comboBox3";
-            this.comboBox3.Size = new System.Drawing.Size(230, 29);
+            this.comboBox3.Size = new System.Drawing.Size(230, 21);
             this.comboBox3.TabIndex = 9;
             // 
             // comboBox2
@@ -91,7 +105,7 @@
             "Studio 6"});
             this.comboBox2.Location = new System.Drawing.Point(183, 138);
             this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(230, 29);
+            this.comboBox2.Size = new System.Drawing.Size(230, 21);
             this.comboBox2.TabIndex = 8;
             // 
             // comboBox1
@@ -121,7 +135,7 @@
             "SOFIA"});
             this.comboBox1.Location = new System.Drawing.Point(182, 84);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(230, 29);
+            this.comboBox1.Size = new System.Drawing.Size(230, 21);
             this.comboBox1.TabIndex = 7;
             // 
             // textBox1
@@ -131,7 +145,7 @@
             this.textBox1.ForeColor = System.Drawing.Color.White;
             this.textBox1.Location = new System.Drawing.Point(182, 29);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(230, 29);
+            this.textBox1.Size = new System.Drawing.Size(230, 22);
             this.textBox1.TabIndex = 6;
             // 
             // lblJam
@@ -141,7 +155,7 @@
             this.lblJam.ForeColor = System.Drawing.Color.White;
             this.lblJam.Location = new System.Drawing.Point(25, 196);
             this.lblJam.Name = "lblJam";
-            this.lblJam.Size = new System.Drawing.Size(41, 21);
+            this.lblJam.Size = new System.Drawing.Size(28, 13);
             this.lblJam.TabIndex = 5;
             this.lblJam.Text = "Jam";
             // 
@@ -152,7 +166,7 @@
             this.lblStudio.ForeColor = System.Drawing.Color.White;
             this.lblStudio.Location = new System.Drawing.Point(25, 141);
             this.lblStudio.Name = "lblStudio";
-            this.lblStudio.Size = new System.Drawing.Size(60, 21);
+            this.lblStudio.Size = new System.Drawing.Size(41, 13);
             this.lblStudio.TabIndex = 4;
             this.lblStudio.Text = "Studio";
             // 
@@ -163,7 +177,7 @@
             this.lblFilm.ForeColor = System.Drawing.Color.White;
             this.lblFilm.Location = new System.Drawing.Point(25, 87);
             this.lblFilm.Name = "lblFilm";
-            this.lblFilm.Size = new System.Drawing.Size(43, 21);
+            this.lblFilm.Size = new System.Drawing.Size(29, 13);
             this.lblFilm.TabIndex = 3;
             this.lblFilm.Text = "Film";
             // 
@@ -174,7 +188,7 @@
             this.lblNama.ForeColor = System.Drawing.Color.White;
             this.lblNama.Location = new System.Drawing.Point(25, 32);
             this.lblNama.Name = "lblNama";
-            this.lblNama.Size = new System.Drawing.Size(123, 21);
+            this.lblNama.Size = new System.Drawing.Size(83, 13);
             this.lblNama.TabIndex = 2;
             this.lblNama.Text = "Nama Pembeli";
             // 
@@ -185,26 +199,13 @@
             this.lblDETAILPEMESANAN.ForeColor = System.Drawing.Color.White;
             this.lblDETAILPEMESANAN.Location = new System.Drawing.Point(295, 27);
             this.lblDETAILPEMESANAN.Name = "lblDETAILPEMESANAN";
-            this.lblDETAILPEMESANAN.Size = new System.Drawing.Size(221, 25);
+            this.lblDETAILPEMESANAN.Size = new System.Drawing.Size(136, 15);
             this.lblDETAILPEMESANAN.TabIndex = 1;
             this.lblDETAILPEMESANAN.Text = "🎫 DETAIL PEMESANAN";
             // 
-            // btnSimpan
-            // 
-            this.btnSimpan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
-            this.btnSimpan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSimpan.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSimpan.ForeColor = System.Drawing.Color.White;
-            this.btnSimpan.Location = new System.Drawing.Point(429, 253);
-            this.btnSimpan.Name = "btnSimpan";
-            this.btnSimpan.Size = new System.Drawing.Size(100, 35);
-            this.btnSimpan.TabIndex = 10;
-            this.btnSimpan.Text = "Simpan";
-            this.btnSimpan.UseVisualStyleBackColor = false;
-            // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(22)))), ((int)(((byte)(37)))));
             this.ClientSize = new System.Drawing.Size(800, 472);

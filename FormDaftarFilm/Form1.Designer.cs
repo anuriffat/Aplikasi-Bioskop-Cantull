@@ -40,7 +40,7 @@
             this.lblPilihFilm.ForeColor = System.Drawing.Color.White;
             this.lblPilihFilm.Location = new System.Drawing.Point(301, 22);
             this.lblPilihFilm.Name = "lblPilihFilm";
-            this.lblPilihFilm.Size = new System.Drawing.Size(348, 25);
+            this.lblPilihFilm.Size = new System.Drawing.Size(222, 15);
             this.lblPilihFilm.TabIndex = 0;
             this.lblPilihFilm.Text = "🎬 PILIH FILM YANG INGIN DITONTON";
             // 
@@ -51,9 +51,10 @@
             this.lblGambarPoster.ForeColor = System.Drawing.Color.White;
             this.lblGambarPoster.Location = new System.Drawing.Point(23, 550);
             this.lblGambarPoster.Name = "lblGambarPoster";
-            this.lblGambarPoster.Size = new System.Drawing.Size(357, 21);
+            this.lblGambarPoster.Size = new System.Drawing.Size(260, 13);
             this.lblGambarPoster.TabIndex = 2;
             this.lblGambarPoster.Text = "[ Klik gambar poster untuk memulai pemesanan! ]";
+            this.lblGambarPoster.Click += new System.EventHandler(this.lblGambarPoster_Click);
             // 
             // flowLayoutPanelFilm
             // 
@@ -66,7 +67,7 @@
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(22)))), ((int)(((byte)(37)))));
             this.ClientSize = new System.Drawing.Size(980, 587);
@@ -76,7 +77,6 @@
             this.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "Form1";
             this.Text = "Form Daftar Film";
-            this.Click += new System.EventHandler(this.pictureBox1_Click);
             this.ResumeLayout(false);
             this.PerformLayout();
 

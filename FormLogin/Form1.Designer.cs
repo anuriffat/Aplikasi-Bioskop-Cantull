@@ -29,14 +29,14 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
-            this.lblFormLogin = new System.Windows.Forms.Label();
-            this.lblUsername = new System.Windows.Forms.Label();
-            this.lblPassword = new System.Windows.Forms.Label();
-            this.txtUsername = new System.Windows.Forms.TextBox();
-            this.txtPassword = new System.Windows.Forms.TextBox();
-            this.chkSelect = new System.Windows.Forms.CheckBox();
-            this.btnLOGINADMIN = new System.Windows.Forms.Button();
             this.lblSaver = new System.Windows.Forms.Label();
+            this.btnLOGINADMIN = new System.Windows.Forms.Button();
+            this.chkSelect = new System.Windows.Forms.CheckBox();
+            this.txtPassword = new System.Windows.Forms.TextBox();
+            this.txtUsername = new System.Windows.Forms.TextBox();
+            this.lblPassword = new System.Windows.Forms.Label();
+            this.lblUsername = new System.Windows.Forms.Label();
+            this.lblFormLogin = new System.Windows.Forms.Label();
             this.btnMasukTnpaLogin = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
@@ -53,76 +53,22 @@
             this.panel1.Controls.Add(this.txtUsername);
             this.panel1.Controls.Add(this.lblPassword);
             this.panel1.Controls.Add(this.lblUsername);
-            this.panel1.Location = new System.Drawing.Point(67, 50);
+            this.panel1.Location = new System.Drawing.Point(45, 32);
+            this.panel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(358, 378);
+            this.panel1.Size = new System.Drawing.Size(239, 246);
             this.panel1.TabIndex = 0;
             // 
-            // lblFormLogin
+            // lblSaver
             // 
-            this.lblFormLogin.AutoSize = true;
-            this.lblFormLogin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFormLogin.ForeColor = System.Drawing.Color.White;
-            this.lblFormLogin.Location = new System.Drawing.Point(61, 17);
-            this.lblFormLogin.Name = "lblFormLogin";
-            this.lblFormLogin.Size = new System.Drawing.Size(107, 25);
-            this.lblFormLogin.TabIndex = 1;
-            this.lblFormLogin.Text = "Form Login";
-            // 
-            // lblUsername
-            // 
-            this.lblUsername.AutoSize = true;
-            this.lblUsername.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUsername.ForeColor = System.Drawing.Color.White;
-            this.lblUsername.Location = new System.Drawing.Point(12, 33);
-            this.lblUsername.Name = "lblUsername";
-            this.lblUsername.Size = new System.Drawing.Size(97, 25);
-            this.lblUsername.TabIndex = 2;
-            this.lblUsername.Text = "Username";
-            // 
-            // lblPassword
-            // 
-            this.lblPassword.AutoSize = true;
-            this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPassword.ForeColor = System.Drawing.Color.White;
-            this.lblPassword.Location = new System.Drawing.Point(14, 109);
-            this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(92, 25);
-            this.lblPassword.TabIndex = 3;
-            this.lblPassword.Text = "Password";
-            // 
-            // txtUsername
-            // 
-            this.txtUsername.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
-            this.txtUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUsername.ForeColor = System.Drawing.Color.White;
-            this.txtUsername.Location = new System.Drawing.Point(17, 64);
-            this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(322, 29);
-            this.txtUsername.TabIndex = 4;
-            // 
-            // txtPassword
-            // 
-            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
-            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtPassword.ForeColor = System.Drawing.Color.White;
-            this.txtPassword.Location = new System.Drawing.Point(17, 137);
-            this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new System.Drawing.Size(322, 26);
-            this.txtPassword.TabIndex = 5;
-            // 
-            // chkSelect
-            // 
-            this.chkSelect.AutoSize = true;
-            this.chkSelect.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkSelect.ForeColor = System.Drawing.Color.White;
-            this.chkSelect.Location = new System.Drawing.Point(17, 193);
-            this.chkSelect.Name = "chkSelect";
-            this.chkSelect.Size = new System.Drawing.Size(171, 25);
-            this.chkSelect.TabIndex = 6;
-            this.chkSelect.Text = "Select about Login?";
-            this.chkSelect.UseVisualStyleBackColor = true;
+            this.lblSaver.AutoSize = true;
+            this.lblSaver.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSaver.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(144)))), ((int)(((byte)(226)))));
+            this.lblSaver.Location = new System.Drawing.Point(71, 186);
+            this.lblSaver.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblSaver.Name = "lblSaver";
+            this.lblSaver.Size = new System.Drawing.Size(0, 12);
+            this.lblSaver.TabIndex = 8;
             // 
             // btnLOGINADMIN
             // 
@@ -130,23 +76,88 @@
             this.btnLOGINADMIN.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnLOGINADMIN.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLOGINADMIN.ForeColor = System.Drawing.Color.White;
-            this.btnLOGINADMIN.Location = new System.Drawing.Point(17, 250);
+            this.btnLOGINADMIN.Location = new System.Drawing.Point(11, 162);
+            this.btnLOGINADMIN.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnLOGINADMIN.Name = "btnLOGINADMIN";
-            this.btnLOGINADMIN.Size = new System.Drawing.Size(322, 34);
+            this.btnLOGINADMIN.Size = new System.Drawing.Size(215, 22);
             this.btnLOGINADMIN.TabIndex = 7;
             this.btnLOGINADMIN.Text = "LOGIN ADMIN";
             this.btnLOGINADMIN.UseVisualStyleBackColor = false;
+            this.btnLOGINADMIN.Click += new System.EventHandler(this.btnLOGINADMIN_Click);
             // 
-            // lblSaver
+            // chkSelect
             // 
-            this.lblSaver.AutoSize = true;
-            this.lblSaver.Font = new System.Drawing.Font("Segoe UI", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSaver.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(74)))), ((int)(((byte)(144)))), ((int)(((byte)(226)))));
-            this.lblSaver.Location = new System.Drawing.Point(106, 286);
-            this.lblSaver.Name = "lblSaver";
-            this.lblSaver.Size = new System.Drawing.Size(114, 19);
-            this.lblSaver.TabIndex = 8;
-            this.lblSaver.Text = "Saver FomViews?";
+            this.chkSelect.AutoSize = true;
+            this.chkSelect.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkSelect.ForeColor = System.Drawing.Color.White;
+            this.chkSelect.Location = new System.Drawing.Point(11, 125);
+            this.chkSelect.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.chkSelect.Name = "chkSelect";
+            this.chkSelect.Size = new System.Drawing.Size(127, 17);
+            this.chkSelect.TabIndex = 6;
+            this.chkSelect.Text = "Select about Login?";
+            this.chkSelect.UseVisualStyleBackColor = true;
+            this.chkSelect.CheckedChanged += new System.EventHandler(this.chkSelect_CheckedChanged);
+            // 
+            // txtPassword
+            // 
+            this.txtPassword.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
+            this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtPassword.ForeColor = System.Drawing.Color.White;
+            this.txtPassword.Location = new System.Drawing.Point(11, 89);
+            this.txtPassword.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtPassword.Name = "txtPassword";
+            this.txtPassword.Size = new System.Drawing.Size(215, 20);
+            this.txtPassword.TabIndex = 5;
+            // 
+            // txtUsername
+            // 
+            this.txtUsername.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
+            this.txtUsername.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtUsername.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtUsername.ForeColor = System.Drawing.Color.White;
+            this.txtUsername.Location = new System.Drawing.Point(11, 42);
+            this.txtUsername.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtUsername.Name = "txtUsername";
+            this.txtUsername.Size = new System.Drawing.Size(215, 22);
+            this.txtUsername.TabIndex = 4;
+            this.txtUsername.TextChanged += new System.EventHandler(this.txtUsername_TextChanged);
+            // 
+            // lblPassword
+            // 
+            this.lblPassword.AutoSize = true;
+            this.lblPassword.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPassword.ForeColor = System.Drawing.Color.White;
+            this.lblPassword.Location = new System.Drawing.Point(9, 71);
+            this.lblPassword.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblPassword.Name = "lblPassword";
+            this.lblPassword.Size = new System.Drawing.Size(59, 15);
+            this.lblPassword.TabIndex = 3;
+            this.lblPassword.Text = "Password";
+            // 
+            // lblUsername
+            // 
+            this.lblUsername.AutoSize = true;
+            this.lblUsername.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblUsername.ForeColor = System.Drawing.Color.White;
+            this.lblUsername.Location = new System.Drawing.Point(8, 21);
+            this.lblUsername.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblUsername.Name = "lblUsername";
+            this.lblUsername.Size = new System.Drawing.Size(64, 15);
+            this.lblUsername.TabIndex = 2;
+            this.lblUsername.Text = "Username";
+            // 
+            // lblFormLogin
+            // 
+            this.lblFormLogin.AutoSize = true;
+            this.lblFormLogin.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFormLogin.ForeColor = System.Drawing.Color.White;
+            this.lblFormLogin.Location = new System.Drawing.Point(41, 11);
+            this.lblFormLogin.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblFormLogin.Name = "lblFormLogin";
+            this.lblFormLogin.Size = new System.Drawing.Size(69, 15);
+            this.lblFormLogin.TabIndex = 1;
+            this.lblFormLogin.Text = "Form Login";
             // 
             // btnMasukTnpaLogin
             // 
@@ -154,33 +165,37 @@
             this.btnMasukTnpaLogin.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnMasukTnpaLogin.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMasukTnpaLogin.ForeColor = System.Drawing.Color.White;
-            this.btnMasukTnpaLogin.Location = new System.Drawing.Point(504, 436);
+            this.btnMasukTnpaLogin.Location = new System.Drawing.Point(336, 283);
+            this.btnMasukTnpaLogin.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnMasukTnpaLogin.Name = "btnMasukTnpaLogin";
-            this.btnMasukTnpaLogin.Size = new System.Drawing.Size(322, 34);
+            this.btnMasukTnpaLogin.Size = new System.Drawing.Size(215, 22);
             this.btnMasukTnpaLogin.TabIndex = 9;
             this.btnMasukTnpaLogin.Text = "MASUK MODE KASIR (TANPA LOGIN)";
             this.btnMasukTnpaLogin.UseVisualStyleBackColor = false;
+            this.btnMasukTnpaLogin.Click += new System.EventHandler(this.btnMasukTnpaLogin_Click);
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::FormLogin.Properties.Resources.download__4_;
-            this.pictureBox1.Location = new System.Drawing.Point(488, 50);
+            this.pictureBox1.Location = new System.Drawing.Point(325, 32);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(353, 378);
+            this.pictureBox1.Size = new System.Drawing.Size(235, 246);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 10;
             this.pictureBox1.TabStop = false;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(22)))), ((int)(((byte)(37)))));
-            this.ClientSize = new System.Drawing.Size(898, 482);
+            this.ClientSize = new System.Drawing.Size(599, 313);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.btnMasukTnpaLogin);
             this.Controls.Add(this.lblFormLogin);
             this.Controls.Add(this.panel1);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormLogin";

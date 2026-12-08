@@ -118,10 +118,6 @@
       <Project>{6d79c198-7640-4219-a0bd-60ad8f4679b9}</Project>
       <Name>FormDetailPemesanan</Name>
     </ProjectReference>
-    <ProjectReference Include="..\FormLayoutKursi\FormLayoutKursi.csproj">
-      <Project>{008ec385-20ee-4c88-8b3e-e81c8d37b78c}</Project>
-      <Name>FormLayoutKursi</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
