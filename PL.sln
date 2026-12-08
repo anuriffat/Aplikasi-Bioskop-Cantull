@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37806.7 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PL", "PL\PL.csproj", "{F60905A2-5BB0-433C-8D85-D4FC24427B68}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FormLogin", "FormLogin\FormLogin.csproj", "{FD6A48E3-153B-4346-B49C-491795190F07}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FormDaftarFilm", "FormDaftarFilm\FormDaftarFilm.csproj", "{CC2CFA97-C9CE-4258-9158-3AED56339E6B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FormDetailPemesanan", "FormDetailPemesanan\FormDetailPemesanan.csproj", "{6D79C198-7640-4219-A0BD-60AD8F4679B9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FormLayoutKursi", "FormLayoutKursi\FormLayoutKursi.csproj", "{008EC385-20EE-4C88-8B3E-E81C8D37B78C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HalamanAdmin_User", "HalamanAdmin_User\HalamanAdmin_User.csproj", "{460C464A-56A6-4322-AA0B-B56793CE9A17}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F60905A2-5BB0-433C-8D85-D4FC24427B68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F60905A2-5BB0-433C-8D85-D4FC24427B68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F60905A2-5BB0-433C-8D85-D4FC24427B68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F60905A2-5BB0-433C-8D85-D4FC24427B68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD6A48E3-153B-4346-B49C-491795190F07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD6A48E3-153B-4346-B49C-491795190F07}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD6A48E3-153B-4346-B49C-491795190F07}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD6A48E3-153B-4346-B49C-491795190F07}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC2CFA97-C9CE-4258-9158-3AED56339E6B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC2CFA97-C9CE-4258-9158-3AED56339E6B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC2CFA97-C9CE-4258-9158-3AED56339E6B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC2CFA97-C9CE-4258-9158-3AED56339E6B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D79C198-7640-4219-A0BD-60AD8F4679B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D79C198-7640-4219-A0BD-60AD8F4679B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D79C198-7640-4219-A0BD-60AD8F4679B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D79C198-7640-4219-A0BD-60AD8F4679B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{008EC385-20EE-4C88-8B3E-E81C8D37B78C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{008EC385-20EE-4C88-8B3E-E81C8D37B78C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{008EC385-20EE-4C88-8B3E-E81C8D37B78C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{008EC385-20EE-4C88-8B3E-E81C8D37B78C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{460C464A-56A6-4322-AA0B-B56793CE9A17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{460C464A-56A6-4322-AA0B-B56793CE9A17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{460C464A-56A6-4322-AA0B-B56793CE9A17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{460C464A-56A6-4322-AA0B-B56793CE9A17}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B826D6FB-44F2-447E-A904-7F989F75AFDC}
+	EndGlobalSection
+EndGlobal
