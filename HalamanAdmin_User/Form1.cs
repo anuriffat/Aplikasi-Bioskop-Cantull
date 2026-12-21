@@ -12,6 +12,7 @@ namespace HalamanAdmin_User
 {
     public partial class Form1 : Form
     {
+
         public Form1()
         {
             InitializeComponent();
@@ -26,8 +27,8 @@ namespace HalamanAdmin_User
 
         private void btnAdmin_Click(object sender, EventArgs e)
         {
-            FormLogin.Form1 formUser = new FormLogin.Form1();
-            formUser.Show();
+            FormLogin.Form1 login = new FormLogin.Form1();
+            login.ShowDialog();
             this.Hide();
         }
     }

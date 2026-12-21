@@ -84,9 +84,21 @@
       <Project>{cc2cfa97-c9ce-4258-9158-3aed56339e6b}</Project>
       <Name>FormDaftarFilm</Name>
     </ProjectReference>
+    <ProjectReference Include="..\FormDetailPemesanan\FormDetailPemesanan.csproj">
+      <Project>{6d79c198-7640-4219-a0bd-60ad8f4679b9}</Project>
+      <Name>FormDetailPemesanan</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FormLayoutKursi\FormLayoutKursi.csproj">
+      <Project>{008ec385-20ee-4c88-8b3e-e81c8d37b78c}</Project>
+      <Name>FormLayoutKursi</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FormLogin\FormLogin.csproj">
       <Project>{fd6a48e3-153b-4346-b49c-491795190f07}</Project>
       <Name>FormLogin</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\PL\PL.csproj">
+      <Project>{f60905a2-5bb0-433c-8d85-d4fc24427b68}</Project>
+      <Name>PL</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

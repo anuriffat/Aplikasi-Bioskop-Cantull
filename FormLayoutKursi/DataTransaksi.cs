@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FormDetailPemesanan
+namespace FormLayoutKursi
 {
     // Cetakan objek untuk 1 data film
     public class FilmItem
@@ -20,6 +20,8 @@ namespace FormDetailPemesanan
     public static class DataTransaksi
     {
         // Daftar film sementara (sebelum tersambung ke SQL Server)
+        public static int IdAdminAktif = 1;
+
         public static List<FilmItem> DaftarFilm { get; set; } = new List<FilmItem>()
         {
             new FilmItem { IdFilm = 1, Judul = "Frozen II", Genre = "Animasi / Keluarga", Harga = 45000, PosterPath = "" },
@@ -33,5 +35,7 @@ namespace FormDetailPemesanan
         public static string Studio { get; set; }
         public static string JamTayang { get; set; }
         public static List<string> KursiDipilih { get; set; } = new List<string>();
+
+        public static List<string> kursiSudahTerjual { get; set; } = new List<string>();
     }
 }

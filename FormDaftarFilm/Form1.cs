@@ -1,13 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using FormDetailPemesanan;
+using FormLayoutKursi;
 
 namespace FormDaftarFilm
 {
@@ -19,20 +15,44 @@ namespace FormDaftarFilm
             TampilkanDaftarFilm();
         }
 
-        // Event saat FormDaftarFilm pertama kali terbuka
         private void Form1_Load(object sender, EventArgs e)
         {
             TampilkanDaftarFilm();
         }
 
+        private void MuatFilmDariDatabase()
+        {
+            DataTransaksi.DaftarFilm.Clear();
+
+            using (SqlConnection conn = Koneksi.GetConnection())
+            {
+                conn.Open();
+                // Sudah disesuaikan ke tabel 'film' dan kolom 'gambar_poster'
+                string query = "SELECT judul_film, genre, harga_tiket, gambar_poster FROM film ORDER BY id_film ASC";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        DataTransaksi.DaftarFilm.Add(new FilmItem
+                        {
+                            Judul = reader["judul_film"].ToString(),
+                            Genre = reader["genre"].ToString(),
+                            Harga = Convert.ToDecimal(reader["harga_tiket"]),
+                            PosterPath = reader["gambar_poster"]?.ToString() ?? ""
+                        });
+                    }
+                }
+            }
+        }
+
         private void TampilkanDaftarFilm()
         {
-            // Ganti 'flowLayoutPanel1' sesuai nama panel besar di desain kalian
+            MuatFilmDariDatabase();
             flowLayoutPanelFilm.Controls.Clear();
 
             foreach (var film in DataTransaksi.DaftarFilm)
             {
-                // 1. Buat kartu pembungkus untuk tiap film
                 Panel kartu = new Panel
                 {
                     Width = 180,
@@ -42,7 +62,6 @@ namespace FormDaftarFilm
                     Cursor = Cursors.Hand
                 };
 
-                // 2. Buat kotak gambar poster
                 PictureBox picPoster = new PictureBox
                 {
                     Width = 160,
@@ -53,13 +72,11 @@ namespace FormDaftarFilm
                     Cursor = Cursors.Hand
                 };
 
-                // Jika file gambar poster ada, muat gambarnya
                 if (!string.IsNullOrEmpty(film.PosterPath) && System.IO.File.Exists(film.PosterPath))
                 {
                     picPoster.Image = Image.FromFile(film.PosterPath);
                 }
 
-                // 3. Buat label judul & harga film
                 Label lblJudul = new Label
                 {
                     Text = $"{film.Judul}\nRp {film.Harga:N0}",
@@ -71,13 +88,9 @@ namespace FormDaftarFilm
                     Cursor = Cursors.Hand
                 };
 
-                // 4. Logika saat kartu, poster, atau judul diklik
                 EventHandler aksiPilihFilm = (s, ev) =>
                 {
-                    // Simpan film yang diklik ke wadah bersama
                     DataTransaksi.FilmTerpilih = film;
-
-                    // Pindah ke Form Detail Pemesanan
                     FormDetailPemesanan.Form1 formDetail = new FormDetailPemesanan.Form1();
                     formDetail.Show();
                     this.Hide();
@@ -87,7 +100,6 @@ namespace FormDaftarFilm
                 picPoster.Click += aksiPilihFilm;
                 lblJudul.Click += aksiPilihFilm;
 
-                // Gabungkan poster dan label ke dalam kartu, lalu masukkan ke layar utama
                 kartu.Controls.Add(picPoster);
                 kartu.Controls.Add(lblJudul);
                 flowLayoutPanelFilm.Controls.Add(kartu);

@@ -1,18 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Data.SqlClient;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
+using FormLayoutKursi;
 
 namespace FormLogin
 {
     public partial class Form1 : Form
     {
+        private string connString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=db_bioskop;Integrated Security=True;TrustServerCertificate=True";
+
         public Form1()
         {
             InitializeComponent();
@@ -39,19 +35,31 @@ namespace FormLogin
                 return;
             }
 
-            if (user == "admin" && pass == "12345")
-                
-                {
-                MessageBox.Show("Login Admin Berhasil!", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                Form1 formAdmin = new Form1();
-                formAdmin.Show();
-                this.Hide();
-            }
-
-            else
+            using (SqlConnection conn = new SqlConnection(connString))
             {
-                MessageBox.Show("Username atau Password salah!", "Gagal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                conn.Open();
+                string query = "SELECT id_admin FROM admin WHERE username = @user AND password = @pass";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@user", user);
+                    cmd.Parameters.AddWithValue("@pass", pass);
+                    object result = cmd.ExecuteScalar();
+
+                    if (result != null)
+                    {
+                        DataTransaksi.IdAdminAktif = Convert.ToInt32(result);
+                        MessageBox.Show("Login Admin Berhasil!", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        PL.Form1 formAdmin = new PL.Form1();
+                        this.Hide();
+                        formAdmin.ShowDialog();
+                        this.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Username atau Password salah!", "Gagal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
             }
         }
 
@@ -61,6 +69,5 @@ namespace FormLogin
             halamanFilm.Show();
             this.Hide();
         }
-    
     }
 }

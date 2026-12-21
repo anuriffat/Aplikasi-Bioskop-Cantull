@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnkembali = new System.Windows.Forms.Button();
             this.btnSimpan = new System.Windows.Forms.Button();
             this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
@@ -45,6 +46,7 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(34)))), ((int)(((byte)(54)))));
+            this.panel1.Controls.Add(this.btnkembali);
             this.panel1.Controls.Add(this.btnSimpan);
             this.panel1.Controls.Add(this.comboBox3);
             this.panel1.Controls.Add(this.comboBox2);
@@ -59,6 +61,20 @@
             this.panel1.Size = new System.Drawing.Size(574, 331);
             this.panel1.TabIndex = 0;
             // 
+            // btnkembali
+            // 
+            this.btnkembali.BackColor = System.Drawing.Color.DarkRed;
+            this.btnkembali.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnkembali.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnkembali.ForeColor = System.Drawing.Color.White;
+            this.btnkembali.Location = new System.Drawing.Point(28, 263);
+            this.btnkembali.Name = "btnkembali";
+            this.btnkembali.Size = new System.Drawing.Size(64, 25);
+            this.btnkembali.TabIndex = 11;
+            this.btnkembali.Text = "Kembali";
+            this.btnkembali.UseVisualStyleBackColor = false;
+            this.btnkembali.Click += new System.EventHandler(this.btnkembali_Click);
+            // 
             // btnSimpan
             // 
             this.btnSimpan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(19)))), ((int)(((byte)(31)))));
@@ -71,7 +87,7 @@
             this.btnSimpan.TabIndex = 10;
             this.btnSimpan.Text = "Simpan";
             this.btnSimpan.UseVisualStyleBackColor = false;
-            this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click);
+            this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click_1);
             // 
             // comboBox3
             // 
@@ -236,6 +252,7 @@
         private System.Windows.Forms.ComboBox comboBox3;
         private System.Windows.Forms.ComboBox comboBox2;
         private System.Windows.Forms.Button btnSimpan;
+        private System.Windows.Forms.Button btnkembali;
     }
 }
 

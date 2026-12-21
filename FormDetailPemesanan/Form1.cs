@@ -7,60 +7,62 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using FormLayoutKursi;
 
 namespace FormDetailPemesanan
+{ 
+public partial class Form1 : Form
 {
-    public partial class Form1 : Form
+    private string judulFilmDipilih;
+    public Form1()
     {
-        private string judulFilmDipilih;
-        public Form1()
+        InitializeComponent();
+        IsiPilihanAwal();
+    }
+
+    public Form1(string judulFilm)
+    {
+        InitializeComponent();
+        this.judulFilmDipilih = judulFilm;
+        IsiPilihanAwal();
+    }
+
+    private void IsiPilihanAwal()
+    {
+        // 1. Masukkan semua judul film dari DataTransaksi ke ComboBox Film
+        comboBox1.Items.Clear();
+        foreach (var film in DataTransaksi.DaftarFilm)
         {
-            InitializeComponent();
-            IsiPilihanAwal();
-        }
-   
-        public Form1(string judulFilm)
-        {
-            InitializeComponent();
-            this.judulFilmDipilih = judulFilm;
-            IsiPilihanAwal();
-        }
-
-        private void IsiPilihanAwal()
-        {
-            // 1. Masukkan semua judul film dari DataTransaksi ke ComboBox Film
-            comboBox1.Items.Clear();
-            foreach (var film in DataTransaksi.DaftarFilm)
-            {
-                comboBox1.Items.Add(film.Judul);
-            }
-
-            // Otomatis pilih judul film yang tadi diklik user di halaman sebelumnya
-            if (DataTransaksi.FilmTerpilih != null)
-            {
-                comboBox1.SelectedItem = DataTransaksi.FilmTerpilih.Judul;
-            }
-            else if (!string.IsNullOrEmpty(judulFilmDipilih))
-            {
-                comboBox1.SelectedItem = judulFilmDipilih;
-            }
-
-            // 2. Isi pilihan Studio sementara
-            comboBox2.Items.Clear();
-            comboBox2.Items.AddRange(new string[] { "Studio 1 (Reguler)", "Studio 2 (Reguler)", "Studio 3 (VIP)" });
-            comboBox2.SelectedIndex = 0;
-
-            // 3. Isi pilihan Jam Tayang sementara
-            comboBox3.Items.Clear();
-            comboBox3.Items.AddRange(new string[] { "13:00 WIB", "16:30 WIB", "19:15 WIB", "21:30 WIB" });
-            comboBox3.SelectedIndex = 0;
+            comboBox1.Items.Add(film.Judul);
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        // Otomatis pilih judul film yang tadi diklik user di halaman sebelumnya
+        if (DataTransaksi.FilmTerpilih != null)
         {
+            comboBox1.SelectedItem = DataTransaksi.FilmTerpilih.Judul;
+        }
+        else if (!string.IsNullOrEmpty(judulFilmDipilih))
+        {
+            comboBox1.SelectedItem = judulFilmDipilih;
         }
 
-        private void btnSimpan_Click(object sender, EventArgs e)
+        // 2. Isi pilihan Studio sementara
+        comboBox2.Items.Clear();
+        comboBox2.Items.AddRange(new string[] { "Studio 1 (Reguler)", "Studio 2 (Reguler)", "Studio 3 (VIP)" });
+        comboBox2.SelectedIndex = 0;
+
+        // 3. Isi pilihan Jam Tayang sementara
+        comboBox3.Items.Clear();
+        comboBox3.Items.AddRange(new string[] { "13:00 WIB", "16:30 WIB", "19:15 WIB", "21:30 WIB" });
+        comboBox3.SelectedIndex = 0;
+    }
+
+    private void Form1_Load(object sender, EventArgs e)
+    {
+    }
+
+
+        private void btnSimpan_Click_1(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(textBox1.Text))
             {
@@ -89,5 +91,19 @@ namespace FormDetailPemesanan
             formKursi.Show();
             this.Hide();
         }
+
+        private void btnkembali_Click(object sender, EventArgs e)
+        {
+            foreach (Form f in Application.OpenForms)
+            {
+                if (f.GetType().Namespace == "FormDaftarFilm")
+                {
+                    f.Show();
+                    break;
+                }
+            }
+            this.Close();
+        }
     }
 }
+
