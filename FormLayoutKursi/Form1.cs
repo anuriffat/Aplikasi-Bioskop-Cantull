@@ -52,11 +52,12 @@ namespace FormLayoutKursi
                                  INNER JOIN pemesanan p ON dk.id_pemesanan = p.id_pemesanan
                                  INNER JOIN jadwal j ON p.id_jadwal = j.id_jadwal
                                  INNER JOIN film f ON j.id_film = f.id_film
-                                 WHERE f.judul_film = @judul AND j.jam_tayang = @jam";
+                                 WHERE f.judul_film = @judul AND j.jam_tayang = @jam AND j.studio = @studio";
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@judul", judul);
                     cmd.Parameters.AddWithValue("@jam", DataTransaksi.JamTayang ?? "13:00 WIB");
+                    cmd.Parameters.AddWithValue("@studio", DataTransaksi.Studio ?? "Studio 1 (Reguler)");
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
                         while (reader.Read())
@@ -148,19 +149,36 @@ namespace FormLayoutKursi
             {
                 conn.Open();
 
-                // 1. Cari id_jadwal yang cocok dengan film & jam tayang pilihan user
-                string queryJadwal = @"SELECT TOP 1 j.id_jadwal 
+                // 1. Cari id_jadwal yang cocok dengan film, jam tayang & studio pilihan user
+                string queryJadwal = @"SELECT TOP 1 j.id_jadwal
                                        FROM jadwal j
                                        INNER JOIN film f ON j.id_film = f.id_film
-                                       WHERE f.judul_film = @judul AND j.jam_tayang = @jam";
-                int idJadwal = 1;
+                                       WHERE f.judul_film = @judul AND j.jam_tayang = @jam AND j.studio = @studio";
+                // Kalau jadwalnya belum ada, buatkan dulu (jangan dititipkan ke jadwal film lain)
+                string queryBuatJadwal = @"INSERT INTO jadwal (id_film, studio, tanggal_tayang, jam_tayang)
+                                           OUTPUT INSERTED.id_jadwal
+                                           SELECT TOP 1 id_film, @studio, CAST(GETDATE() AS DATE), @jam
+                                           FROM film WHERE judul_film = @judul";
+                object resJ;
                 using (SqlCommand cmdJ = new SqlCommand(queryJadwal, conn))
                 {
                     cmdJ.Parameters.AddWithValue("@judul", judul);
                     cmdJ.Parameters.AddWithValue("@jam", DataTransaksi.JamTayang ?? "13:00 WIB");
-                    object resJ = cmdJ.ExecuteScalar();
-                    if (resJ != null) idJadwal = Convert.ToInt32(resJ);
+                    cmdJ.Parameters.AddWithValue("@studio", DataTransaksi.Studio ?? "Studio 1 (Reguler)");
+                    resJ = cmdJ.ExecuteScalar();
+                    if (resJ == null)
+                    {
+                        cmdJ.CommandText = queryBuatJadwal;
+                        resJ = cmdJ.ExecuteScalar();
+                    }
                 }
+
+                if (resJ == null)
+                {
+                    MessageBox.Show("Film ini sudah tidak ada di database, pesanan dibatalkan.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                int idJadwal = Convert.ToInt32(resJ);
 
                 // 2. Simpan ke tabel pemesanan & ambil id_pemesanan yang baru dibuat
                 string queryPesan = @"INSERT INTO pemesanan (id_jadwal, nama_pembeli, jumlah_tiket, tanggal_pemesanan, metode_bayar, total_harga) 
@@ -300,7 +318,15 @@ private void CetakTiketPDF(int idPemesanan, string namaPembeli, string judulFilm
             g.DrawString($"FILM       : {judulFilm}", fontTotal, brushHitam, left, y); y += 20;
             g.DrawString($"Studio     : {studio}", fontIsi, brushHitam, left, y); y += 18;
             g.DrawString($"Jam Tayang : {jamTayang}", fontIsi, brushHitam, left, y); y += 18;
-            g.DrawString($"Kursi      : {daftarKursi}", fontTotal, brushHitam, left, y); y += 18;
+            // Daftar kursi dipecah 6 per baris supaya tidak terpotong di kertas tiket
+            string[] kursi = daftarKursi.Split(new[] { ", " }, StringSplitOptions.None);
+            for (int i = 0; i < kursi.Length; i += 6)
+            {
+                string awalan = i == 0 ? "Kursi      : " : "             ";
+                string baris = string.Join(", ", kursi, i, Math.Min(6, kursi.Length - i));
+                if (i + 6 < kursi.Length) baris += ",";
+                g.DrawString(awalan + baris, fontTotal, brushHitam, left, y); y += 18;
+            }
             g.DrawString($"Jml Tiket  : {jumlahTiket} Tiket", fontIsi, brushHitam, left, y); y += 22;
 
             g.DrawString("----------------------------------------", fontIsi, brushHitam, left, y); y += 20;

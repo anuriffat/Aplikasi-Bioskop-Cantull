@@ -72,9 +72,10 @@ namespace FormDaftarFilm
                     Cursor = Cursors.Hand
                 };
 
-                if (!string.IsNullOrEmpty(film.PosterPath) && System.IO.File.Exists(film.PosterPath))
+                string filePoster = FolderPoster.Cari(film.PosterPath);
+                if (filePoster != "")
                 {
-                    picPoster.Image = Image.FromFile(film.PosterPath);
+                    picPoster.Image = Image.FromFile(filePoster);
                 }
 
                 Label lblJudul = new Label

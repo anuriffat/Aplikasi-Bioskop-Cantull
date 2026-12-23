@@ -1,0 +1,4 @@
+Folder ini tempat gambar poster film.
+
+Poster yang dipilih lewat halaman admin otomatis disalin ke sini.
+Jangan lupa ikut di-push (git add Poster) supaya muncul di laptop teman.
