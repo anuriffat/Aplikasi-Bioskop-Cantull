@@ -140,6 +140,9 @@ namespace FormLayoutKursi
             int jumlahTiket = DataTransaksi.KursiDipilih.Count;
             decimal total = jumlahTiket * hargaSatuan;
             string daftarKursi = string.Join(", ", DataTransaksi.KursiDipilih);
+            // Simpan dulu untuk struk, sebelum data dikosongkan dan form ditutup
+            string namaPembeli = DataTransaksi.NamaPembeli;
+            string metodeBayar = cmbPembayaran.Text;
 
             using (SqlConnection conn = new SqlConnection(connString))
             {
@@ -225,33 +228,23 @@ namespace FormLayoutKursi
         
 
         string struk = "=== STRUK PEMESANAN BIOSKOP CANTULL ===\n\n" +
-                       $"Nama Pembeli : {DataTransaksi.NamaPembeli}\n" +
+                       $"Nama Pembeli : {namaPembeli}\n" +
                        $"Film         : {judul}\n" +
                        $"Studio & Jam : {DataTransaksi.Studio} | {DataTransaksi.JamTayang}\n" +
                        $"Kursi        : {daftarKursi}\n" +
-                       $"Metode Bayar : {cmbPembayaran.Text}\n" +
+                       $"Metode Bayar : {metodeBayar}\n" +
                        $"Total Bayar  : Rp {total:N0}\n\n" +
                        "Pembayaran Berhasil, Terima Kasih!";
 
         MessageBox.Show(struk, "Transaksi Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            for (int i = Application.OpenForms.Count - 1; i >= 0; i--)
+            // Kembali ke form utama (yang pertama dibuka) dan tutup form lainnya
+            Form formUtama = Application.OpenForms[0];
+            for (int i = Application.OpenForms.Count - 1; i > 0; i--)
             {
-                Form f = Application.OpenForms[i];
-                if (f.Name == "Form1" && f.GetType().Namespace == "FormLogin")
-                {
-                    f.Show();
-                }
-                else if (f.Name == "Form1" && f.GetType().Namespace == "HalamanAdmin_User")
-                {
-                    f.Hide();
-                }
-                else
-{
-    f.Close();
-}
-                
+                Application.OpenForms[i].Close();
             }
+            formUtama.Show();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
