@@ -75,7 +75,9 @@ namespace FormDaftarFilm
                 string filePoster = FolderPoster.Cari(film.PosterPath);
                 if (filePoster != "")
                 {
-                    picPoster.Image = Image.FromFile(filePoster);
+                    // Kalau file gambarnya rusak, kotaknya dibiarkan abu-abu dan aplikasi tetap jalan
+                    try { picPoster.Image = Image.FromFile(filePoster); }
+                    catch (Exception) { picPoster.Image = null; }
                 }
 
                 Label lblJudul = new Label
