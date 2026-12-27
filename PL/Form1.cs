@@ -2,6 +2,8 @@
 using FormLayoutKursi;
 using System;
 using System.Data.SqlClient;
+using System.Drawing;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
@@ -10,10 +12,16 @@ namespace PL
     public partial class Form1 : Form
     {
         private int idFilmTerpilih = 0;
+        private string judulTerpilih = ""; // judul asli film yang diklik, untuk konfirmasi hapus
 
         public Form1()
         {
             InitializeComponent();
+            txtJudul.MaxLength = 100; // sesuai panjang kolom di database
+            txtGenre.MaxLength = 50;
+            txtGambar.ReadOnly = true; // gambar dipilih lewat tombol Cari File
+            dataGridView1.ReadOnly = true; // tabel hanya untuk dilihat dan diklik
+            dataGridView1.AllowUserToDeleteRows = false;
             MuatDataFilm();
         }
 
@@ -37,7 +45,8 @@ namespace PL
                         decimal harga = Convert.ToDecimal(reader["harga_tiket"]);
                         string poster = reader["gambar_poster"]?.ToString() ?? "";
 
-                        dataGridView1.Rows.Add(id, judul, genre, harga.ToString("0"), poster);
+                        // Harga dimasukkan sebagai angka supaya urutannya benar saat kolom diklik
+                        dataGridView1.Rows.Add(id, judul, genre, (long)harga, poster);
 
                         DataTransaksi.DaftarFilm.Add(new FilmItem
                         {
@@ -60,6 +69,7 @@ namespace PL
             txtHarga.Clear();
             txtGambar.Text = "";
             idFilmTerpilih = 0;
+            judulTerpilih = "";
             txtJudul.Focus();
         }
 
@@ -70,6 +80,7 @@ namespace PL
                 DataGridViewRow row = dataGridView1.Rows[e.RowIndex];
                 int.TryParse(row.Cells[0].Value?.ToString(), out idFilmTerpilih);
                 txtJudul.Text = row.Cells[1].Value?.ToString() ?? "";
+                judulTerpilih = txtJudul.Text;
                 txtGenre.Text = row.Cells[2].Value?.ToString() ?? "";
                 txtHarga.Text = row.Cells[3].Value?.ToString() ?? "";
                 // Kosongkan kotak gambar supaya gambar film sebelumnya tidak ikut terbawa
@@ -86,9 +97,56 @@ namespace PL
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
+                    if (!GambarBisaDibaca(ofd.FileName))
+                    {
+                        MessageBox.Show("File ini tidak bisa dibaca sebagai gambar JPG/PNG. Pilih gambar lain.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
                     txtGambar.Text = ofd.FileName;
                 }
             }
+        }
+
+        // Memastikan isinya benar-benar gambar (kadang file WebP diberi nama .jpg)
+        private bool GambarBisaDibaca(string file)
+        {
+            try
+            {
+                using (Image.FromFile(file)) { return true; }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        // Judul harus huruf Latin (huruf lain berubah jadi "?" di database) dan tidak boleh kembar,
+        // karena jadwal dan kursi dicari berdasarkan judul
+        private bool JudulBisaDipakai(string judul, int kecualiId)
+        {
+            Encoding latin = Encoding.GetEncoding(1252);
+            if (latin.GetString(latin.GetBytes(judul)) != judul)
+            {
+                MessageBox.Show("Judul hanya boleh memakai huruf Latin.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
+            using (SqlConnection conn = Koneksi.GetConnection())
+            {
+                conn.Open();
+                string query = "SELECT COUNT(*) FROM film WHERE judul_film = @judul AND id_film <> @id";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@judul", judul);
+                    cmd.Parameters.AddWithValue("@id", kecualiId);
+                    if (Convert.ToInt32(cmd.ExecuteScalar()) > 0)
+                    {
+                        MessageBox.Show("Film dengan judul itu sudah ada.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return false;
+                    }
+                }
+            }
+            return true;
         }
 
         // Terima 45000, 45.000 atau 45.000,00 dan tolak minus, nol, serta format lain
@@ -99,7 +157,8 @@ namespace PL
             if (!cocok.Success) return false;
 
             string angka = cocok.Groups[1].Value.Replace(".", "").Replace(",", "");
-            return decimal.TryParse(angka, out harga) && harga > 0;
+            // Dibatasi 1.000.000 supaya total banyak kursi tetap muat di database
+            return decimal.TryParse(angka, out harga) && harga > 0 && harga <= 1000000;
         }
 
         private void btnTambahFilm_Click(object sender, EventArgs e)
@@ -112,9 +171,11 @@ namespace PL
 
             if (!BacaHarga(txtHarga.Text, out decimal hargaTiket))
             {
-                MessageBox.Show("Harga Tiket harus angka lebih dari 0, contoh: 45000 atau 45.000", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Harga Tiket harus angka 1 sampai 1.000.000, contoh: 45000 atau 45.000", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            if (!JudulBisaDipakai(txtJudul.Text.Trim(), 0)) return;
 
             using (SqlConnection conn = Koneksi.GetConnection())
             {
@@ -169,9 +230,12 @@ namespace PL
 
             if (!BacaHarga(txtHarga.Text, out decimal hargaBaru))
             {
-                MessageBox.Show("Harga Tiket harus angka lebih dari 0, contoh: 45000 atau 45.000", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Harga Tiket harus angka 1 sampai 1.000.000, contoh: 45000 atau 45.000", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            // Dicek hanya kalau judulnya diganti
+            if (txtJudul.Text.Trim() != judulTerpilih && !JudulBisaDipakai(txtJudul.Text.Trim(), idFilmTerpilih)) return;
 
             using (SqlConnection conn = Koneksi.GetConnection())
             {
@@ -214,7 +278,7 @@ namespace PL
                 }
             }
 
-            string pesan = $"Yakin ingin menghapus film '{txtJudul.Text}'?";
+            string pesan = $"Yakin ingin menghapus film '{judulTerpilih}'?";
             if (jumlahPesanan > 0)
             {
                 pesan += $"\n\n{jumlahPesanan} pesanan tiket film ini juga akan ikut terhapus.";
@@ -267,8 +331,11 @@ namespace PL
                         string queryReset = @"
                     DELETE FROM detail_kursi;
                     DELETE FROM pemesanan;
-                    DBCC CHECKIDENT ('detail_kursi', RESEED, 0);
-                    DBCC CHECKIDENT ('pemesanan', RESEED, 0);";
+                    -- nomor diulang dari 1, hanya kalau tabelnya sudah pernah diisi
+                    IF EXISTS (SELECT 1 FROM sys.identity_columns WHERE object_id = OBJECT_ID('detail_kursi') AND last_value IS NOT NULL)
+                        DBCC CHECKIDENT ('detail_kursi', RESEED, 0);
+                    IF EXISTS (SELECT 1 FROM sys.identity_columns WHERE object_id = OBJECT_ID('pemesanan') AND last_value IS NOT NULL)
+                        DBCC CHECKIDENT ('pemesanan', RESEED, 0);";
 
                         using (SqlCommand cmd = new SqlCommand(queryReset, conn))
                         {

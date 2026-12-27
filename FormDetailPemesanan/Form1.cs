@@ -29,6 +29,13 @@ public partial class Form1 : Form
 
     private void IsiPilihanAwal()
     {
+        // Pilihan hanya bisa dipilih, tidak bisa diketik. Nama dibatasi sesuai kolom database
+        comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+        comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
+        comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
+        comboBox1.FlatStyle = comboBox2.FlatStyle = comboBox3.FlatStyle = FlatStyle.Flat; // supaya warna gelapnya tetap
+        textBox1.MaxLength = 100;
+
         // 1. Masukkan semua judul film dari DataTransaksi ke ComboBox Film
         comboBox1.Items.Clear();
         foreach (var film in DataTransaksi.DaftarFilm)

@@ -56,7 +56,7 @@ namespace FormDaftarFilm
                 Panel kartu = new Panel
                 {
                     Width = 200,
-                    Height = 310,
+                    Height = 325,
                     BackColor = Color.FromArgb(26, 34, 52),
                     Margin = new Padding(12),
                     Cursor = Cursors.Hand
@@ -82,11 +82,25 @@ namespace FormDaftarFilm
 
                 Label lblJudul = new Label
                 {
-                    Text = $"{film.Judul}\nRp {film.Harga:N0}",
+                    Text = film.Judul,
+                    UseMnemonic = false, // supaya tanda & di judul tetap tampil
+                    AutoEllipsis = true, // judul yang lebih dari dua baris diberi "..."
                     ForeColor = Color.White,
                     Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                    Location = new Point(10, 248),
-                    Size = new Size(180, 54),
+                    Location = new Point(10, 246),
+                    Size = new Size(180, 44),
+                    TextAlign = ContentAlignment.MiddleCenter,
+                    Cursor = Cursors.Hand
+                };
+
+                // Harga punya label sendiri supaya tidak terdorong hilang oleh judul yang panjang
+                Label lblHarga = new Label
+                {
+                    Text = $"Rp {film.Harga:N0}",
+                    ForeColor = Color.White,
+                    Font = lblJudul.Font,
+                    Location = new Point(10, 294),
+                    Size = new Size(180, 24),
                     TextAlign = ContentAlignment.MiddleCenter,
                     Cursor = Cursors.Hand
                 };
@@ -102,9 +116,11 @@ namespace FormDaftarFilm
                 kartu.Click += aksiPilihFilm;
                 picPoster.Click += aksiPilihFilm;
                 lblJudul.Click += aksiPilihFilm;
+                lblHarga.Click += aksiPilihFilm;
 
                 kartu.Controls.Add(picPoster);
                 kartu.Controls.Add(lblJudul);
+                kartu.Controls.Add(lblHarga);
                 flowLayoutPanelFilm.Controls.Add(kartu);
             }
         }

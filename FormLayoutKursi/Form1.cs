@@ -29,6 +29,7 @@ namespace FormLayoutKursi
             DataTransaksi.KursiDipilih.Clear();
             MuatKursiTerjualDariDatabase();
 
+            cmbPembayaran.DropDownStyle = ComboBoxStyle.DropDownList; // hanya bisa dipilih, tidak bisa diketik
             cmbPembayaran.Items.Clear();
             cmbPembayaran.Items.AddRange(new string[] { "QRIS", "Transfer Bank", "Tunai (Cash)", "E-Wallet" });
             cmbPembayaran.SelectedIndex = 0;
@@ -52,7 +53,8 @@ namespace FormLayoutKursi
                                  INNER JOIN pemesanan p ON dk.id_pemesanan = p.id_pemesanan
                                  INNER JOIN jadwal j ON p.id_jadwal = j.id_jadwal
                                  INNER JOIN film f ON j.id_film = f.id_film
-                                 WHERE f.judul_film = @judul AND j.jam_tayang = @jam AND j.studio = @studio";
+                                 WHERE f.judul_film = @judul AND j.jam_tayang = @jam AND j.studio = @studio
+                                   AND j.tanggal_tayang = CAST(GETDATE() AS DATE)"; // kursi terjual dihitung per hari
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@judul", judul);
@@ -83,7 +85,8 @@ namespace FormLayoutKursi
                     }
                     else
                     {
-                        btn.BackColor = warnaTersedia;
+                        btn.BackColor = DataTransaksi.KursiDipilih.Contains(btn.Text) ? warnaDipilih : warnaTersedia;
+                        btn.Click -= btnA1_Click; // supaya event tidak terpasang dua kali
                         btn.Click += btnA1_Click;
                     }
                 }
@@ -144,6 +147,18 @@ namespace FormLayoutKursi
                 return;
             }
 
+            // Cek sekali lagi ke database, siapa tahu kursinya baru saja dibeli dari komputer lain
+            MuatKursiTerjualDariDatabase();
+            List<string> bentrok = DataTransaksi.KursiDipilih.FindAll(k => kursiSudahTerjual.Contains(k));
+            if (bentrok.Count > 0)
+            {
+                DataTransaksi.KursiDipilih.RemoveAll(k => bentrok.Contains(k));
+                PasangEventKursi(this); // kursi yang bentrok jadi merah
+                UpdateRingkasan();
+                MessageBox.Show($"Kursi {string.Join(", ", bentrok)} baru saja terjual. Silakan pilih kursi lain.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             string judul = DataTransaksi.FilmTerpilih != null ? DataTransaksi.FilmTerpilih.Judul : "-";
             decimal hargaSatuan = HargaPerKursi();
             int jumlahTiket = DataTransaksi.KursiDipilih.Count;
@@ -161,7 +176,8 @@ namespace FormLayoutKursi
                 string queryJadwal = @"SELECT TOP 1 j.id_jadwal
                                        FROM jadwal j
                                        INNER JOIN film f ON j.id_film = f.id_film
-                                       WHERE f.judul_film = @judul AND j.jam_tayang = @jam AND j.studio = @studio";
+                                       WHERE f.judul_film = @judul AND j.jam_tayang = @jam AND j.studio = @studio
+                                         AND j.tanggal_tayang = CAST(GETDATE() AS DATE)";
                 // Kalau jadwalnya belum ada, buatkan dulu (jangan dititipkan ke jadwal film lain)
                 string queryBuatJadwal = @"INSERT INTO jadwal (id_film, studio, tanggal_tayang, jam_tayang)
                                            OUTPUT INSERTED.id_jadwal
@@ -291,13 +307,21 @@ private void button2_Click(object sender, EventArgs e)
     this.Close();
 }
 
+// Tulis di tiket. Kalau teksnya kepanjangan, dilipat ke baris berikutnya. Hasilnya tinggi yang terpakai
+private int TulisLipat(Graphics g, string teks, Font font, int x, int y)
+{
+    int tinggi = (int)Math.Ceiling(g.MeasureString(teks, font, 300).Height);
+    g.DrawString(teks, font, Brushes.Black, new RectangleF(x, y, 300, tinggi));
+    return tinggi;
+}
+
 private void CetakTiketPDF(int idPemesanan, string namaPembeli, string judulFilm, string studio, string jamTayang, string daftarKursi, int jumlahTiket, decimal totalHarga)
 {
     try
     {
         PrintDocument pd = new PrintDocument();
         pd.DocumentName = $"Tiket_Bioskop_Cantull_{idPemesanan}";
-        pd.DefaultPageSettings.PaperSize = new PaperSize("Tiket", 350, 480);
+        pd.DefaultPageSettings.PaperSize = new PaperSize("Tiket", 350, 560);
 
         pd.PrintPage += (sender, e) =>
         {
@@ -319,11 +343,11 @@ private void CetakTiketPDF(int idPemesanan, string namaPembeli, string judulFilm
 
             g.DrawString($"ID Tiket   : #{idPemesanan}", fontIsi, brushHitam, left, y); y += 18;
             g.DrawString($"Tanggal    : {DateTime.Now:dd/MM/yyyy HH:mm}", fontIsi, brushHitam, left, y); y += 18;
-            g.DrawString($"Pembeli    : {namaPembeli}", fontIsi, brushHitam, left, y); y += 22;
+            y += TulisLipat(g, $"Pembeli    : {namaPembeli}", fontIsi, left, y) + 7;
 
             g.DrawString("----------------------------------------", fontIsi, brushHitam, left, y); y += 20;
 
-            g.DrawString($"FILM       : {judulFilm}", fontTotal, brushHitam, left, y); y += 20;
+            y += TulisLipat(g, $"FILM       : {judulFilm}", fontTotal, left, y) + 3;
             g.DrawString($"Studio     : {studio}", fontIsi, brushHitam, left, y); y += 18;
             g.DrawString($"Jam Tayang : {jamTayang}", fontIsi, brushHitam, left, y); y += 18;
             // Daftar kursi dipecah 6 per baris supaya tidak terpotong di kertas tiket

@@ -38,7 +38,8 @@ namespace FormLogin
             using (SqlConnection conn = new SqlConnection(connString))
             {
                 conn.Open();
-                string query = "SELECT id_admin FROM admin WHERE username = @user AND password = @pass";
+                // COLLATE ..._CS_AS membuat password membedakan huruf besar dan kecil
+                string query = "SELECT id_admin FROM admin WHERE username = @user AND password = @pass COLLATE Latin1_General_CS_AS";
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@user", user);

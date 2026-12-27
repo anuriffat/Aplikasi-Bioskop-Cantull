@@ -16,6 +16,9 @@ namespace HalamanAdmin_User
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            // Kalau ada error tak terduga (misalnya SQL Server belum menyala), tampilkan pesan saja
+            Application.ThreadException += (sender, e) =>
+                MessageBox.Show("Terjadi kesalahan:\n" + e.Exception.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Application.Run(new Form1());
         }
     }
