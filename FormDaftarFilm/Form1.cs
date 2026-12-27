@@ -55,17 +55,17 @@ namespace FormDaftarFilm
             {
                 Panel kartu = new Panel
                 {
-                    Width = 180,
-                    Height = 290,
-                    BackColor = Color.FromArgb(24, 32, 48),
-                    Margin = new Padding(15),
+                    Width = 200,
+                    Height = 310,
+                    BackColor = Color.FromArgb(26, 34, 52),
+                    Margin = new Padding(12),
                     Cursor = Cursors.Hand
                 };
 
                 PictureBox picPoster = new PictureBox
                 {
-                    Width = 160,
-                    Height = 200,
+                    Width = 180,
+                    Height = 230,
                     Location = new Point(10, 10),
                     SizeMode = PictureBoxSizeMode.StretchImage,
                     BackColor = Color.DimGray,
@@ -83,8 +83,8 @@ namespace FormDaftarFilm
                     Text = $"{film.Judul}\nRp {film.Harga:N0}",
                     ForeColor = Color.White,
                     Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                    Location = new Point(10, 220),
-                    Size = new Size(160, 55),
+                    Location = new Point(10, 248),
+                    Size = new Size(180, 54),
                     TextAlign = ContentAlignment.MiddleCenter,
                     Cursor = Cursors.Hand
                 };

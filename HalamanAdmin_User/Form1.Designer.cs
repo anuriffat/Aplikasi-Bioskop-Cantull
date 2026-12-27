@@ -38,14 +38,14 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(34)))), ((int)(((byte)(54)))));
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(34)))), ((int)(((byte)(52)))));
             this.panel1.Controls.Add(this.btnAdmin);
             this.panel1.Controls.Add(this.btnUser);
             this.panel1.Controls.Add(this.lblModeAkses);
             this.panel1.Controls.Add(this.lblBioskop);
-            this.panel1.Location = new System.Drawing.Point(150, 37);
+            this.panel1.Location = new System.Drawing.Point(110, 40);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(481, 393);
+            this.panel1.Size = new System.Drawing.Size(420, 340);
             this.panel1.TabIndex = 0;
             // 
             // btnAdmin
@@ -53,12 +53,12 @@
             this.btnAdmin.FlatAppearance.BorderSize = 0;
             this.btnAdmin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAdmin.ForeColor = System.Drawing.Color.White;
-            this.btnAdmin.Location = new System.Drawing.Point(97, 265);
+            this.btnAdmin.Location = new System.Drawing.Point(40, 232);
             this.btnAdmin.Name = "btnAdmin";
-            this.btnAdmin.Size = new System.Drawing.Size(298, 35);
+            this.btnAdmin.Size = new System.Drawing.Size(340, 56);
             this.btnAdmin.TabIndex = 3;
-            this.btnAdmin.Text = "🔐  LOGIN SEBAGAI ADMIN";
-            this.btnAdmin.UseVisualStyleBackColor = true;
+            this.btnAdmin.Text = "Masuk sebagai Admin";
+            this.btnAdmin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(92)))));
             this.btnAdmin.Click += new System.EventHandler(this.btnAdmin_Click);
             // 
             // btnUser
@@ -66,47 +66,47 @@
             this.btnUser.FlatAppearance.BorderSize = 0;
             this.btnUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUser.ForeColor = System.Drawing.Color.White;
-            this.btnUser.Location = new System.Drawing.Point(97, 202);
+            this.btnUser.Location = new System.Drawing.Point(40, 156);
             this.btnUser.Name = "btnUser";
-            this.btnUser.Size = new System.Drawing.Size(298, 35);
+            this.btnUser.Size = new System.Drawing.Size(340, 56);
             this.btnUser.TabIndex = 2;
-            this.btnUser.Text = "🎟️  LOGIN SEBAGAI USER ";
-            this.btnUser.UseVisualStyleBackColor = true;
+            this.btnUser.Text = "Masuk sebagai User";
+            this.btnUser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(115)))), ((int)(((byte)(22)))));
             this.btnUser.Click += new System.EventHandler(this.btnUser_Click);
             // 
             // lblModeAkses
             // 
-            this.lblModeAkses.AutoSize = true;
-            this.lblModeAkses.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblModeAkses.Location = new System.Drawing.Point(143, 152);
+            this.lblModeAkses.AutoSize = false;
+            this.lblModeAkses.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblModeAkses.Location = new System.Drawing.Point(0, 94);
             this.lblModeAkses.Name = "lblModeAkses";
-            this.lblModeAkses.Size = new System.Drawing.Size(218, 21);
-            this.lblModeAkses.TabIndex = 1;
-            this.lblModeAkses.Text = "Silahkan Pilih Mode Akses :";
+            this.lblModeAkses.Size = new System.Drawing.Size(420, 24);
+            this.lblModeAkses.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblModeAkses.Text = "Silakan pilih mode akses";
             // 
             // lblBioskop
             // 
-            this.lblBioskop.AutoSize = true;
-            this.lblBioskop.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBioskop.Location = new System.Drawing.Point(164, 56);
+            this.lblBioskop.AutoSize = false;
+            this.lblBioskop.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblBioskop.Location = new System.Drawing.Point(0, 36);
             this.lblBioskop.Name = "lblBioskop";
-            this.lblBioskop.Size = new System.Drawing.Size(175, 25);
-            this.lblBioskop.TabIndex = 0;
+            this.lblBioskop.Size = new System.Drawing.Size(420, 52);
+            this.lblBioskop.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblBioskop.Text = "BIOSKOP CANTULL";
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(22)))), ((int)(((byte)(37)))));
-            this.ClientSize = new System.Drawing.Size(800, 472);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(20)))), ((int)(((byte)(32)))));
+            this.ClientSize = new System.Drawing.Size(640, 420);
             this.Controls.Add(this.panel1);
-            this.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ForeColor = System.Drawing.Color.White;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Halaman Admin_User";
+            this.Text = "Bioskop Cantull";
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);

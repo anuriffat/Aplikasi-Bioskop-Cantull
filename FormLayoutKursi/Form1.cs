@@ -12,7 +12,7 @@ namespace FormLayoutKursi
     {
         private string connString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=db_bioskop;Integrated Security=True;TrustServerCertificate=True";
 
-        private Color warnaTersedia = Color.FromArgb(24, 32, 48); // Biru gelap (bawaan desain)
+        private Color warnaTersedia = Color.FromArgb(51, 65, 92); // Abu kebiruan (bawaan desain)
         private Color warnaDipilih = Color.Orange;                 // Oranye saat diklik user
         private Color warnaTerisi = Color.Crimson;                 // Merah jika sudah dibeli orang lain
 
@@ -114,17 +114,25 @@ namespace FormLayoutKursi
             UpdateRingkasan();
         }
 
+        // Harga satu kursi: harga film, ditambah Rp 25.000 kalau studionya VIP
+        private decimal HargaPerKursi()
+        {
+            decimal harga = DataTransaksi.FilmTerpilih != null ? DataTransaksi.FilmTerpilih.Harga : 45000;
+            if (DataTransaksi.Studio != null && DataTransaksi.Studio.Contains("VIP")) harga += 25000;
+            return harga;
+        }
+
         private void UpdateRingkasan()
         {
             int jumlahTiket = DataTransaksi.KursiDipilih.Count;
-            decimal hargaSatuan = DataTransaksi.FilmTerpilih != null ? DataTransaksi.FilmTerpilih.Harga : 45000;
+            decimal hargaSatuan = HargaPerKursi();
             decimal totalHarga = jumlahTiket * hargaSatuan;
 
             DataTransaksi.KursiDipilih.Sort();
 
-            lblKursi.Text = jumlahTiket > 0 ? string.Join(", ", DataTransaksi.KursiDipilih) : "-";
+            lblKursi.Text = "Kursi: " + (jumlahTiket > 0 ? string.Join(", ", DataTransaksi.KursiDipilih) : "-");
             lblJumlahTiket.Text = jumlahTiket + " Tiket";
-            lblTotal.Text = "Rp " + totalHarga.ToString("N0");
+            lblTotal.Text = "Total: Rp " + totalHarga.ToString("N0");
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -137,7 +145,7 @@ namespace FormLayoutKursi
             }
 
             string judul = DataTransaksi.FilmTerpilih != null ? DataTransaksi.FilmTerpilih.Judul : "-";
-            decimal hargaSatuan = DataTransaksi.FilmTerpilih != null ? DataTransaksi.FilmTerpilih.Harga : 45000;
+            decimal hargaSatuan = HargaPerKursi();
             int jumlahTiket = DataTransaksi.KursiDipilih.Count;
             decimal total = jumlahTiket * hargaSatuan;
             string daftarKursi = string.Join(", ", DataTransaksi.KursiDipilih);

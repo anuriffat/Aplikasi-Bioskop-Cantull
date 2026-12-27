@@ -70,28 +70,28 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(34)))), ((int)(((byte)(54)))));
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(92)))));
             this.panel1.Controls.Add(this.lblLayar);
-            this.panel1.Location = new System.Drawing.Point(214, 24);
+            this.panel1.Location = new System.Drawing.Point(32, 78);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(441, 40);
+            this.panel1.Size = new System.Drawing.Size(560, 34);
             this.panel1.TabIndex = 0;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // lblLayar
             // 
-            this.lblLayar.AutoSize = true;
-            this.lblLayar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLayar.AutoSize = false;
+            this.lblLayar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLayar.ForeColor = System.Drawing.Color.White;
-            this.lblLayar.Location = new System.Drawing.Point(121, 7);
+            this.lblLayar.Location = new System.Drawing.Point(0, 0);
             this.lblLayar.Name = "lblLayar";
-            this.lblLayar.Size = new System.Drawing.Size(132, 15);
-            this.lblLayar.TabIndex = 0;
-            this.lblLayar.Text = "--- LAYAR / SCREEN ---";
+            this.lblLayar.Size = new System.Drawing.Size(560, 34);
+            this.lblLayar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblLayar.Text = "L A Y A R";
             // 
             // tableLayoutPanel1
             // 
-            this.tableLayoutPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(34)))), ((int)(((byte)(54)))));
+            this.tableLayoutPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(34)))), ((int)(((byte)(52)))));
             this.tableLayoutPanel1.ColumnCount = 6;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
@@ -123,14 +123,14 @@
             this.tableLayoutPanel1.Controls.Add(this.btnA3, 2, 0);
             this.tableLayoutPanel1.Controls.Add(this.btnA2, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.btnA1, 0, 0);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(21, 103);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(32, 124);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 4;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(485, 250);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(560, 320);
             this.tableLayoutPanel1.TabIndex = 1;
             // 
             // btnD6
@@ -138,7 +138,7 @@
             this.btnD6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnD6.FlatAppearance.BorderSize = 0;
             this.btnD6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnD6.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnD6.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnD6.ForeColor = System.Drawing.Color.White;
             this.btnD6.Location = new System.Drawing.Point(403, 189);
             this.btnD6.Name = "btnD6";
@@ -152,7 +152,7 @@
             this.btnD5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnD5.FlatAppearance.BorderSize = 0;
             this.btnD5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnD5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnD5.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnD5.ForeColor = System.Drawing.Color.White;
             this.btnD5.Location = new System.Drawing.Point(323, 189);
             this.btnD5.Name = "btnD5";
@@ -166,7 +166,7 @@
             this.btnD4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnD4.FlatAppearance.BorderSize = 0;
             this.btnD4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnD4.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnD4.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnD4.ForeColor = System.Drawing.Color.White;
             this.btnD4.Location = new System.Drawing.Point(243, 189);
             this.btnD4.Name = "btnD4";
@@ -180,7 +180,7 @@
             this.btnD3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnD3.FlatAppearance.BorderSize = 0;
             this.btnD3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnD3.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnD3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnD3.ForeColor = System.Drawing.Color.White;
             this.btnD3.Location = new System.Drawing.Point(163, 189);
             this.btnD3.Name = "btnD3";
@@ -194,7 +194,7 @@
             this.btnD2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnD2.FlatAppearance.BorderSize = 0;
             this.btnD2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnD2.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnD2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnD2.ForeColor = System.Drawing.Color.White;
             this.btnD2.Location = new System.Drawing.Point(83, 189);
             this.btnD2.Name = "btnD2";
@@ -208,7 +208,7 @@
             this.btnD1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnD1.FlatAppearance.BorderSize = 0;
             this.btnD1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnD1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnD1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnD1.ForeColor = System.Drawing.Color.White;
             this.btnD1.Location = new System.Drawing.Point(3, 189);
             this.btnD1.Name = "btnD1";
@@ -222,7 +222,7 @@
             this.btnC6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnC6.FlatAppearance.BorderSize = 0;
             this.btnC6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnC6.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnC6.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnC6.ForeColor = System.Drawing.Color.White;
             this.btnC6.Location = new System.Drawing.Point(403, 127);
             this.btnC6.Name = "btnC6";
@@ -236,7 +236,7 @@
             this.btnC5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnC5.FlatAppearance.BorderSize = 0;
             this.btnC5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnC5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnC5.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnC5.ForeColor = System.Drawing.Color.White;
             this.btnC5.Location = new System.Drawing.Point(323, 127);
             this.btnC5.Name = "btnC5";
@@ -250,7 +250,7 @@
             this.btnC4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnC4.FlatAppearance.BorderSize = 0;
             this.btnC4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnC4.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnC4.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnC4.ForeColor = System.Drawing.Color.White;
             this.btnC4.Location = new System.Drawing.Point(243, 127);
             this.btnC4.Name = "btnC4";
@@ -264,7 +264,7 @@
             this.btnC3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnC3.FlatAppearance.BorderSize = 0;
             this.btnC3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnC3.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnC3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnC3.ForeColor = System.Drawing.Color.White;
             this.btnC3.Location = new System.Drawing.Point(163, 127);
             this.btnC3.Name = "btnC3";
@@ -278,7 +278,7 @@
             this.btnC2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnC2.FlatAppearance.BorderSize = 0;
             this.btnC2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnC2.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnC2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnC2.ForeColor = System.Drawing.Color.White;
             this.btnC2.Location = new System.Drawing.Point(83, 127);
             this.btnC2.Name = "btnC2";
@@ -292,7 +292,7 @@
             this.btnC1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnC1.FlatAppearance.BorderSize = 0;
             this.btnC1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnC1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnC1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnC1.ForeColor = System.Drawing.Color.White;
             this.btnC1.Location = new System.Drawing.Point(3, 127);
             this.btnC1.Name = "btnC1";
@@ -306,7 +306,7 @@
             this.btnB6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnB6.FlatAppearance.BorderSize = 0;
             this.btnB6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnB6.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB6.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnB6.ForeColor = System.Drawing.Color.White;
             this.btnB6.Location = new System.Drawing.Point(403, 65);
             this.btnB6.Name = "btnB6";
@@ -320,7 +320,7 @@
             this.btnB5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnB5.FlatAppearance.BorderSize = 0;
             this.btnB5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnB5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB5.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnB5.ForeColor = System.Drawing.Color.White;
             this.btnB5.Location = new System.Drawing.Point(323, 65);
             this.btnB5.Name = "btnB5";
@@ -334,7 +334,7 @@
             this.btnB4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnB4.FlatAppearance.BorderSize = 0;
             this.btnB4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnB4.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB4.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnB4.ForeColor = System.Drawing.Color.White;
             this.btnB4.Location = new System.Drawing.Point(243, 65);
             this.btnB4.Name = "btnB4";
@@ -348,7 +348,7 @@
             this.btnB3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnB3.FlatAppearance.BorderSize = 0;
             this.btnB3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnB3.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnB3.ForeColor = System.Drawing.Color.White;
             this.btnB3.Location = new System.Drawing.Point(163, 65);
             this.btnB3.Name = "btnB3";
@@ -362,7 +362,7 @@
             this.btnB2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnB2.FlatAppearance.BorderSize = 0;
             this.btnB2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnB2.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnB2.ForeColor = System.Drawing.Color.White;
             this.btnB2.Location = new System.Drawing.Point(83, 65);
             this.btnB2.Name = "btnB2";
@@ -376,7 +376,7 @@
             this.btnB1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnB1.FlatAppearance.BorderSize = 0;
             this.btnB1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnB1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnB1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnB1.ForeColor = System.Drawing.Color.White;
             this.btnB1.Location = new System.Drawing.Point(3, 65);
             this.btnB1.Name = "btnB1";
@@ -390,7 +390,7 @@
             this.btnA6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnA6.FlatAppearance.BorderSize = 0;
             this.btnA6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnA6.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnA6.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnA6.ForeColor = System.Drawing.Color.White;
             this.btnA6.Location = new System.Drawing.Point(403, 3);
             this.btnA6.Name = "btnA6";
@@ -404,7 +404,7 @@
             this.btnA5.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnA5.FlatAppearance.BorderSize = 0;
             this.btnA5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnA5.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnA5.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnA5.ForeColor = System.Drawing.Color.White;
             this.btnA5.Location = new System.Drawing.Point(323, 3);
             this.btnA5.Name = "btnA5";
@@ -418,7 +418,7 @@
             this.btnA4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnA4.FlatAppearance.BorderSize = 0;
             this.btnA4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnA4.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnA4.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnA4.ForeColor = System.Drawing.Color.White;
             this.btnA4.Location = new System.Drawing.Point(243, 3);
             this.btnA4.Name = "btnA4";
@@ -432,7 +432,7 @@
             this.btnA3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnA3.FlatAppearance.BorderSize = 0;
             this.btnA3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnA3.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnA3.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnA3.ForeColor = System.Drawing.Color.White;
             this.btnA3.Location = new System.Drawing.Point(163, 3);
             this.btnA3.Name = "btnA3";
@@ -446,7 +446,7 @@
             this.btnA2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnA2.FlatAppearance.BorderSize = 0;
             this.btnA2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnA2.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnA2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnA2.ForeColor = System.Drawing.Color.White;
             this.btnA2.Location = new System.Drawing.Point(83, 3);
             this.btnA2.Name = "btnA2";
@@ -460,7 +460,7 @@
             this.btnA1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnA1.FlatAppearance.BorderSize = 0;
             this.btnA1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnA1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnA1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnA1.ForeColor = System.Drawing.Color.White;
             this.btnA1.Location = new System.Drawing.Point(3, 3);
             this.btnA1.Name = "btnA1";
@@ -471,20 +471,20 @@
             // 
             // panel2
             // 
-            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(34)))), ((int)(((byte)(54)))));
+            this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(26)))), ((int)(((byte)(34)))), ((int)(((byte)(52)))));
             this.panel2.Controls.Add(this.cmbPembayaran);
             this.panel2.Controls.Add(this.lblTotal);
             this.panel2.Controls.Add(this.lblMetodeBayar);
             this.panel2.Controls.Add(this.lblJumlahTiket);
             this.panel2.Controls.Add(this.lblKursi);
-            this.panel2.Location = new System.Drawing.Point(528, 103);
+            this.panel2.Location = new System.Drawing.Point(616, 78);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(417, 250);
+            this.panel2.Size = new System.Drawing.Size(352, 366);
             this.panel2.TabIndex = 2;
             // 
             // cmbPembayaran
             // 
-            this.cmbPembayaran.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(34)))), ((int)(((byte)(54)))));
+            this.cmbPembayaran.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(46)))), ((int)(((byte)(68)))));
             this.cmbPembayaran.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cmbPembayaran.ForeColor = System.Drawing.Color.White;
             this.cmbPembayaran.FormattingEnabled = true;
@@ -493,17 +493,17 @@
             "Transfer Bank (BCA/Mandiri)",
             "Kartu Kredit / Debit",
             "Tunai di Kasir Bioskop"});
-            this.cmbPembayaran.Location = new System.Drawing.Point(179, 111);
+            this.cmbPembayaran.Location = new System.Drawing.Point(26, 292);
             this.cmbPembayaran.Name = "cmbPembayaran";
-            this.cmbPembayaran.Size = new System.Drawing.Size(206, 21);
+            this.cmbPembayaran.Size = new System.Drawing.Size(300, 25);
             this.cmbPembayaran.TabIndex = 4;
             // 
             // lblTotal
             // 
             this.lblTotal.AutoSize = true;
-            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotal.ForeColor = System.Drawing.Color.White;
-            this.lblTotal.Location = new System.Drawing.Point(23, 162);
+            this.lblTotal.Location = new System.Drawing.Point(20, 172);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(66, 13);
             this.lblTotal.TabIndex = 3;
@@ -512,9 +512,9 @@
             // lblMetodeBayar
             // 
             this.lblMetodeBayar.AutoSize = true;
-            this.lblMetodeBayar.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMetodeBayar.ForeColor = System.Drawing.Color.White;
-            this.lblMetodeBayar.Location = new System.Drawing.Point(23, 114);
+            this.lblMetodeBayar.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMetodeBayar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
+            this.lblMetodeBayar.Location = new System.Drawing.Point(24, 266);
             this.lblMetodeBayar.Name = "lblMetodeBayar";
             this.lblMetodeBayar.Size = new System.Drawing.Size(80, 13);
             this.lblMetodeBayar.TabIndex = 2;
@@ -523,9 +523,9 @@
             // lblJumlahTiket
             // 
             this.lblJumlahTiket.AutoSize = true;
-            this.lblJumlahTiket.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblJumlahTiket.ForeColor = System.Drawing.Color.White;
-            this.lblJumlahTiket.Location = new System.Drawing.Point(23, 65);
+            this.lblJumlahTiket.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblJumlahTiket.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(148)))), ((int)(((byte)(163)))), ((int)(((byte)(184)))));
+            this.lblJumlahTiket.Location = new System.Drawing.Point(24, 140);
             this.lblJumlahTiket.Name = "lblJumlahTiket";
             this.lblJumlahTiket.Size = new System.Drawing.Size(73, 13);
             this.lblJumlahTiket.TabIndex = 1;
@@ -533,58 +533,58 @@
             // 
             // lblKursi
             // 
-            this.lblKursi.AutoSize = true;
-            this.lblKursi.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblKursi.ForeColor = System.Drawing.Color.White;
-            this.lblKursi.Location = new System.Drawing.Point(23, 19);
+            this.lblKursi.AutoSize = false;
+            this.lblKursi.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblKursi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(115)))), ((int)(((byte)(22)))));
+            this.lblKursi.Location = new System.Drawing.Point(24, 24);
             this.lblKursi.Name = "lblKursi";
-            this.lblKursi.Size = new System.Drawing.Size(74, 13);
+            this.lblKursi.Size = new System.Drawing.Size(304, 100);
             this.lblKursi.TabIndex = 0;
             this.lblKursi.Text = "Kursi Terpilih";
             // 
             // button1
             // 
-            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(34)))), ((int)(((byte)(54)))));
-            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(61)))), ((int)(((byte)(102)))));
+            this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(115)))), ((int)(((byte)(22)))));
+            this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(249)))), ((int)(((byte)(115)))), ((int)(((byte)(22)))));
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(100, 390);
+            this.button1.Location = new System.Drawing.Point(32, 466);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(733, 36);
+            this.button1.Size = new System.Drawing.Size(936, 50);
             this.button1.TabIndex = 3;
-            this.button1.Text = "PDF PROSES PEMBAYARAN & CETAK STRUK PDF";
+            this.button1.Text = "Bayar dan Cetak Tiket";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
             // btnKembali2
             // 
-            this.btnKembali2.BackColor = System.Drawing.Color.DarkRed;
+            this.btnKembali2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(92)))));
             this.btnKembali2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnKembali2.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnKembali2.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnKembali2.ForeColor = System.Drawing.Color.White;
-            this.btnKembali2.Location = new System.Drawing.Point(34, 31);
+            this.btnKembali2.Location = new System.Drawing.Point(32, 22);
             this.btnKembali2.Name = "btnKembali2";
-            this.btnKembali2.Size = new System.Drawing.Size(64, 25);
+            this.btnKembali2.Size = new System.Drawing.Size(120, 38);
             this.btnKembali2.TabIndex = 12;
             this.btnKembali2.Text = "Kembali";
-            this.btnKembali2.UseVisualStyleBackColor = false;
+            this.btnKembali2.FlatAppearance.BorderSize = 0;
             this.btnKembali2.Click += new System.EventHandler(this.button2_Click);
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(17)))), ((int)(((byte)(22)))), ((int)(((byte)(37)))));
-            this.ClientSize = new System.Drawing.Size(969, 472);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(20)))), ((int)(((byte)(32)))));
+            this.ClientSize = new System.Drawing.Size(1000, 540);
             this.Controls.Add(this.btnKembali2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.panel1);
-            this.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "Form1";
-            this.Text = "Form Layout Kursi";
+            this.Text = "Pilih Kursi";
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
